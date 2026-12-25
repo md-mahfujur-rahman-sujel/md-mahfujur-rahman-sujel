@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pre-render the hero and Arsenal animations to GIF.
 
-Run by hand after editing assets/hero-v7.svg or assets/stack-v6.svg:
+Run by hand after editing assets/hero-v8.svg or assets/stack-v7.svg:
 
     pip install pillow
     python scripts/build_animations.py
@@ -77,8 +77,6 @@ def hero(svg: str, t: float) -> str:
                   f'stroke-width="2" stroke-opacity="{0.6 * math.sin(math.pi * p) * (1 - p):.3f}"/>')
     svg = swap(svg, '<g stroke="#D9232E" stroke-opacity=".2" fill="none">',
                waves + '<g stroke="#D9232E" stroke-opacity=".2" fill="none">')
-    svg = swap(svg, '<circle cx="1010" cy="404" r="3.5" fill="#D9232E"/>',
-               f'<circle cx="1010" cy="404" r="4" fill="#FF3A41" fill-opacity="{0.65 + 0.35 * math.cos(2 * turn):.3f}"/>')
     # a glint crosses the red rule
     x = 78 - 30 + 150 * min(t / 0.3, 1)
     left, right = max(x, 78), min(x + 30, 198)
@@ -168,7 +166,7 @@ def encode(shots: list[Image.Image], svg: str, target: Path) -> None:
 
 
 def main() -> None:
-    for source, animate, size in (("hero-v7", hero, (1280, 460)), ("stack-v6", stack, (1280, 656))):
+    for source, animate, size in (("hero-v8", hero, (1280, 460)), ("stack-v7", stack, (1280, 656))):
         svg = (ASSETS / f"{source}.svg").read_text(encoding="utf-8")
         frames = [animate(svg, i / FRAMES) for i in range(FRAMES)]
         encode(shoot(frames, *size), svg, ASSETS / f"{source}.gif")

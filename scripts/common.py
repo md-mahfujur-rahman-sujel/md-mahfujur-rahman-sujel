@@ -18,43 +18,19 @@ API = "https://api.github.com"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 UA = "sujel-profile-dashboard/1.0"
 
-PALETTE = ["#D9232E", "#1E2C48", "#FF6B6B", "#FFB4B4", "#6C9FE0"]
 LANG_COLORS = {
     "HTML": "#D9232E",
     "TypeScript": "#6C9FE0",
     "JavaScript": "#FFB4B4",
-    "Kotlin": "#FF6B6B",
+    "Kotlin": "#FFC857",
     "CSS": "#A8B5C7",
     "Java": "#FF6B6B",
-    "Python": "#6C9FE0",
-}
-# LANG_COLORS is for bars and dots only. Percentage labels are 12px text, so
-# they need a lighter tint of the same hue to stay readable on the dark panel.
-LANG_TEXT = {
-    "HTML": "#FFC9C9",
-    "TypeScript": "#6C9FE0",
-    "JavaScript": "#FFB4B4",
-    "Kotlin": "#FFDADA",
-    "CSS": "#A8B5C7",
-    "Java": "#FFDADA",
     "Python": "#6C9FE0",
 }
 
 
 def esc(value) -> str:
     return html.escape(str(value), quote=True)
-
-
-def clip(value, limit: int) -> str:
-    """Collapse whitespace and shorten to `limit` characters with an ellipsis.
-
-    GitHub descriptions and branch names are unbounded; without a cap they run
-    into the fixed right-hand columns of the panels.
-    """
-    text = " ".join(str(value).split())
-    if len(text) <= limit:
-        return text
-    return text[: max(limit - 1, 0)].rstrip() + "…"
 
 
 def warn(message: str) -> None:
@@ -104,10 +80,6 @@ def now_utc() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
 
 
-def fetch_user(login: str = USER) -> dict:
-    return get_json(f"{API}/users/{login}", fallback={}, label="user") or {}
-
-
 def fetch_repos(login: str = USER) -> list[dict]:
     repos = get_json(
         f"{API}/users/{login}/repos?per_page=100&sort=pushed",
@@ -117,16 +89,12 @@ def fetch_repos(login: str = USER) -> list[dict]:
     return repos or []
 
 
-def fetch_repo(full_name: str) -> dict:
-    return get_json(f"{API}/repos/{full_name}", fallback={}, label=full_name) or {}
-
-
 def fetch_languages(full_name: str) -> dict:
     return get_json(f"{API}/repos/{full_name}/languages", fallback={}, label=f"{full_name}/languages") or {}
 
 
-def fetch_contributions(login: str = USER) -> tuple[list[dict], int, bool]:
-    """Return (days, total, cached). Days are {date, count} dicts."""
+def fetch_contributions(login: str = USER) -> tuple[list[dict], int]:
+    """Return (days, total); days are {date, count} dicts, empty if unreachable."""
 
     query = """
     query($login: String!) {
@@ -151,7 +119,7 @@ def fetch_contributions(login: str = USER) -> tuple[list[dict], int, bool]:
                 for week in calendar["weeks"]
                 for day in week["contributionDays"]
             ]
-            return days, int(calendar["totalContributions"]), False
+            return days, int(calendar["totalContributions"])
         except (KeyError, TypeError):
             warn("graphql contribution calendar was empty")
 
@@ -160,32 +128,11 @@ def fetch_contributions(login: str = USER) -> tuple[list[dict], int, bool]:
         days = [{"date": row["date"], "count": int(row["count"])} for row in data["contributions"]]
         total = data.get("total", {})
         total = total.get("lastYear", 0) if isinstance(total, dict) else int(total or 0)
-        return days, int(total), False
+        return days, int(total)
     except Exception as exc:  # noqa: BLE001
         warn(f"contributions: {exc}")
 
-    return fallback_days(), 0, True
-
-
-def fallback_days() -> list[dict]:
-    """Small snapshot used only when every contribution source is unreachable."""
-
-    today = now_utc().date()
-    start = today - dt.timedelta(days=370)
-    counts = {
-        "2026-07-29": 1,
-        "2026-08-13": 3,
-        "2026-08-17": 2,
-        "2026-10-21": 3,
-        "2026-10-22": 2,
-        "2026-10-26": 4,
-        "2026-10-27": 7,
-    }
-    days = []
-    for index in range(371):
-        day = start + dt.timedelta(days=index)
-        days.append({"date": day.isoformat(), "count": counts.get(day.isoformat(), 0)})
-    return days
+    return [], 0
 
 
 def build_weeks(days: list[dict], count: int = 53) -> list[dict]:
@@ -273,15 +220,6 @@ def fetch_language_totals(login: str = USER) -> list[tuple[str, int]]:
     return sorted(totals.items(), key=lambda item: item[1], reverse=True)
 
 
-def fetch_events(login: str = USER) -> list[dict]:
-    events = get_json(
-        f"{API}/users/{login}/events/public?per_page=30",
-        fallback=[],
-        label="events",
-    )
-    return events or []
-
-
 def stamp(moment: dt.datetime | None = None) -> str:
     moment = moment or now_utc()
     return moment.strftime("%d %b %Y · %H:%M UTC").upper()
@@ -303,29 +241,6 @@ def write_asset(name: str, svg: str) -> None:
             return
     target.write_text(svg, encoding="utf-8")
     print(f"wrote assets/{name}")
-
-
-def short_date(day: dt.date | None) -> str:
-    return day.strftime("%b %d").upper() if day else "—"
-
-
-def relative_day(value: str | None) -> str:
-    if not value:
-        return "—"
-    try:
-        day = dt.datetime.fromisoformat(value.replace("Z", "+00:00")).date()
-    except ValueError:
-        return "—"
-    delta = (now_utc().date() - day).days
-    if delta <= 0:
-        return "today"
-    if delta == 1:
-        return "1d ago"
-    if delta < 31:
-        return f"{delta}d ago"
-    if delta < 365:
-        return f"{delta // 30}mo ago"
-    return f"{delta // 365}y ago"
 
 
 def _n(value: float) -> str:
@@ -371,45 +286,3 @@ def corner_web(
         f'<g fill="none" stroke="{color}" stroke-opacity="{opacity}" stroke-width="{width}" '
         f'stroke-linecap="round"><path d="{"".join(lines)}"/><path d="{"".join(arcs)}"/></g>'
     )
-
-
-def spider(
-    x: float,
-    y: float,
-    scale: float = 1.0,
-    rotation: float = 0.0,
-    color: str = "#C7D3E3",
-    opacity: float = 0.55,
-    thread: float = 0.0,
-) -> str:
-    """Small decorative spider; `thread` adds a strand hanging above it."""
-
-    legs = (
-        "M-4.5 -6C-11 -11-13.5 -17.5-9 -22.5"
-        "M-5.2 -2.4C-12.5 -5-16.5 -9.5-19 -14"
-        "M-5 1.2C-13 3.4-17.5 8.5-19.5 13.5"
-        "M-4.2 5.2C-11 10-12.5 16.5-8.5 21.5"
-        "M4.5 -6C11 -11 13.5 -17.5 9 -22.5"
-        "M5.2 -2.4C12.5 -5 16.5 -9.5 19 -14"
-        "M5 1.2C13 3.4 17.5 8.5 19.5 13.5"
-        "M4.2 5.2C11 10 12.5 16.5 8.5 21.5"
-    )
-    strand = (
-        f'<path d="M0 {_n(-thread)}L0 -10.5" stroke="{color}" stroke-width="1" '
-        f'stroke-opacity=".35"/>'
-        if thread > 0
-        else ""
-    )
-    body = (
-        f'<g transform="translate({_n(x)} {_n(y)}) rotate({_n(rotation)}) scale({scale})">'
-        f"{strand}"
-        f'<path d="{legs}" fill="none" stroke="{color}" stroke-width="1.15" '
-        f'stroke-linecap="round" opacity="{opacity}"/>'
-        f'<ellipse cx="0" cy="1" rx="5.4" ry="7.4" fill="{color}" opacity="{min(opacity + .2, .95):.2f}"/>'
-        f'<ellipse cx="0" cy="-.5" rx="2.1" ry="2.6" fill="#8FA1B6" opacity=".6"/>'
-        f'<circle cx="0" cy="-7.6" r="3.2" fill="{color}" opacity="{min(opacity + .2, .95):.2f}"/>'
-        f'<circle cx="-1.3" cy="-8.6" r=".75" fill="#D9232E"/>'
-        f'<circle cx="1.3" cy="-8.6" r=".75" fill="#D9232E"/>'
-        f'</g>'
-    )
-    return body

@@ -32,16 +32,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USER: ${{ github.repository_owner }}
-        run: |
-          python scripts/render_telemetry.py
-          python scripts/render_repos.py
-          python scripts/render_activity.py
+        run: python scripts/render_telemetry.py
 
       - name: Commit changed assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/telemetry.svg assets/repos.svg assets/activity.svg
+          git add assets/telemetry.svg
           if git diff --cached --quiet; then
             echo "dashboard already current"
           else
