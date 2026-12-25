@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="#readme"><img src="./assets/hero-v6.svg" width="100%" alt="Md Mahfujur Rahman Sujel — Spider-Man mask under a web, software engineering, UI/UX and product building" /></a>
+<a href="#readme"><img src="./assets/hero-v7.gif" width="100%" alt="Md Mahfujur Rahman Sujel — Spider-Man mask under a web, software engineering, UI/UX and product building" /></a>
 
 <p><sub><a href="https://linkedin.com/in/md-mahfujur-rahman-sujel">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/md-mahfujur-rahman-sujel">GitHub</a> &nbsp;·&nbsp; <a href="https://md-mahfujur-rahman-sujel.github.io">Website ↗</a></sub></p>
 
@@ -19,7 +19,7 @@ Computer Science & Engineering student at East West University (EWU), Bangladesh
 
 ## Arsenal
 
-<a href="#readme"><img src="./assets/stack-v5.svg" width="100%" alt="JavaScript, TypeScript, React, HTML, CSS, Bootstrap, Figma, Java, Spring Boot, MySQL, Kotlin, Git, GitHub, Android Studio, UI/UX" /></a>
+<a href="#readme"><img src="./assets/stack-v6.gif" width="100%" alt="JavaScript, TypeScript, React, HTML, CSS, Bootstrap, Figma, Java, Spring Boot, MySQL, Kotlin, Git, GitHub, Android Studio, UI/UX" /></a>
 
 ## Pulse
 
