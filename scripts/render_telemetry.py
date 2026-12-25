@@ -12,15 +12,18 @@ from common import (
     USER,
     build_weeks,
     contribution_stats,
-    corner_web,
     esc,
     fetch_contributions,
     fetch_language_totals,
+    spider,
     stamp,
     write_asset,
 )
 
 W, H = 840, 640
+# Finished size: the panel is the last slice of the scene in build_scene.py, so it
+# shares that page colour and carries the thread at the same x.
+PAGE_W, PAGE_H, RAIL, SCALE = 1280, 930, 40, 1.5
 M = 44
 INNER = W - M * 2
 WEEKS = 26
@@ -42,17 +45,14 @@ def render(days: list[dict], total: int, languages: list[tuple[str, int]]) -> st
     stats = contribution_stats(days, total)
     weeks = build_weeks(days, WEEKS)
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {PAGE_W} {PAGE_H}" role="img" '
         f'aria-label="GitHub activity for {esc(USER)}: {stats["total"]} contributions in the last year, '
         f'{stats["active_days"]} active days, longest streak {stats["longest"]} days">',
-        '<defs><linearGradient id="bg" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#070C16"/>'
-        '<stop offset=".55" stop-color="#0A1223"/><stop offset="1" stop-color="#060A13"/></linearGradient>'
-        '<radialGradient id="glow"><stop offset="0" stop-color="#D9232E" stop-opacity=".2"/>'
-        '<stop offset="1" stop-color="#D9232E" stop-opacity="0"/></radialGradient>'
-        f'<clipPath id="frame"><rect width="{W}" height="{H}" rx="18"/></clipPath><style>{CSS}</style></defs>',
-        f'<g clip-path="url(#frame)"><rect width="{W}" height="{H}" fill="url(#bg)"/>',
-        f'<ellipse cx="40" cy="{H}" rx="420" ry="280" fill="url(#glow)"/>',
-        corner_web(W + 8, -6, 210, rotation=2.2, opacity=0.12, width=1.5),
+        f"<defs><style>{CSS}</style></defs>",
+        f'<path d="M0 0H{PAGE_W}V{PAGE_H - 18}a18 18 0 0 1 -18 18H18a18 18 0 0 1 -18 -18Z" fill="#0D1117"/>',
+        f'<path d="M{RAIL} 0V{PAGE_H - 92}" stroke="#C7D3E3" stroke-opacity=".38" stroke-width="2.5"/>',
+        spider(RAIL, PAGE_H - 70),
+        f'<g transform="translate({100 - M * SCALE} -56) scale({SCALE})">',
     ]
 
     metrics = (
@@ -94,7 +94,6 @@ def render(days: list[dict], total: int, languages: list[tuple[str, int]]) -> st
         out.append(text(x + INNER / 2 - 40, y, 25, MUTED, f"{count / size * 100:.0f}%", anchor="end"))
 
     out.append(text(W - M, 238, 22, "#8FA1B6", stamp(), anchor="end"))
-    out.append(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="none" stroke="#1E2C48" stroke-opacity=".6"/>')
     out.append("</g></svg>")
     return "".join(out)
 

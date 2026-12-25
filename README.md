@@ -1,29 +1,18 @@
-<div align="center">
-
-<a href="https://md-mahfujur-rahman-sujel.github.io"><img src="./assets/hero-v8.gif" width="100%" alt="Md Mahfujur Rahman Sujel: software engineering, UI/UX and product building" /></a>
-
-<h3>I build web and Android products end to end, from interface to database.</h3>
-
-<p>Computer Science &amp; Engineering student at East West University, Dhaka.<br/>
-I work with React, TypeScript, Spring Boot and Kotlin, and I’m aiming to build products of my own.</p>
-
-<p><strong><a href="https://md-mahfujur-rahman-sujel.github.io">Website</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/md-mahfujur-rahman-sujel">LinkedIn</a></strong></p>
-
-</div>
-
-## Selected work
+<!-- One scene cut into slices (scripts/build_scene.py). Keep the tags touching: a space or line break between them opens a gap. -->
+<p align="center"><a
+href="https://md-mahfujur-rahman-sujel.github.io"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/scene/hero-still.webp"><img src="./assets/scene/hero.webp" width="100%" align="top" alt="Md Mahfujur Rahman Sujel. I build web and Android products, end to end."></picture></a><a
+href="https://md-mahfujur-rahman-sujel.github.io"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/scene/website-still.webp"><img src="./assets/scene/website.webp" width="50%" align="top" alt="Website"></picture></a><a
+href="https://linkedin.com/in/md-mahfujur-rahman-sujel"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/scene/linkedin-still.webp"><img src="./assets/scene/linkedin.webp" width="50%" align="top" alt="LinkedIn"></picture></a><a
+href="https://github.com/md-mahfujur-rahman-sujel/TeleLink"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/scene/telelink-still.webp"><img src="./assets/scene/telelink.webp" width="100%" align="top" alt="Selected work. TeleLink: control your Android TV from your phone, no cloud needed. Kotlin, Android. View code."></picture></a><a
+href="https://md-mahfujur-rahman-sujel.github.io/Apex-Arcade/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/scene/apex-arcade-still.webp"><img src="./assets/scene/apex-arcade.webp" width="100%" align="top" alt="Apex Arcade: 50 browser games in one place, installable, with offline play. React, TypeScript, Vite. Play it live."></picture></a><a
+href="https://github.com/md-mahfujur-rahman-sujel/Unrot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/scene/unrot-still.webp"><img src="./assets/scene/unrot.webp" width="100%" align="top" alt="Unrot: locks distracting apps; solve math to earn your time back. Kotlin, Android. View code."></picture></a><a
+href="https://github.com/masum-mir/Oppzy"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/scene/oppzy-still.webp"><img src="./assets/scene/oppzy.webp" width="100%" align="top" alt="Oppzy, a team project: matches students with internships and research opportunities. Spring Boot, React, MySQL. View code."></picture></a><a
+href="https://github.com/md-mahfujur-rahman-sujel?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/scene/arsenal-still.webp"><img src="./assets/scene/arsenal.webp" width="100%" align="top" alt="Arsenal: JavaScript, TypeScript, React, HTML, CSS, Bootstrap, Figma, Java, Spring Boot, MySQL, Kotlin, Git, GitHub, Android Studio, UI/UX."></picture></a><a
+href="https://github.com/md-mahfujur-rahman-sujel?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/scene/heartbeat-still.webp"><img src="./assets/scene/heartbeat.webp" width="100%" align="top" alt="Pulse"></picture></a><a
+href="https://github.com/md-mahfujur-rahman-sujel?tab=repositories"><img src="./assets/telemetry.svg" width="100%" align="top" alt="Live GitHub activity: contributions, active days, best streak, weekly activity and languages"></a></p>
 
 <p align="center">
-<a href="https://github.com/md-mahfujur-rahman-sujel/TeleLink"><img src="./assets/card-telelink.png" width="400" alt="TeleLink: control your Android TV from your phone over the local network. Kotlin, Android." /></a>
-<a href="https://md-mahfujur-rahman-sujel.github.io/Apex-Arcade/"><img src="./assets/card-apex-arcade.png" width="400" alt="Apex Arcade: 50 browser games in one place, playable live. React, TypeScript, Vite." /></a>
-<a href="https://github.com/md-mahfujur-rahman-sujel/Unrot"><img src="./assets/card-unrot.png" width="400" alt="Unrot: locks distracting apps until you earn time back with math challenges. Kotlin, Android." /></a>
-<a href="https://github.com/masum-mir/Oppzy"><img src="./assets/card-oppzy.png" width="400" alt="Oppzy: matches students with internships and research, built as a team. Spring Boot, React, MySQL." /></a>
+Computer Science &amp; Engineering student at East West University, Dhaka.<br>
+I work with React, TypeScript, Spring Boot and Kotlin, and I’m aiming to build products of my own.<br>
+<a href="https://md-mahfujur-rahman-sujel.github.io">Website</a> · <a href="https://linkedin.com/in/md-mahfujur-rahman-sujel">LinkedIn</a>
 </p>
-
-## Arsenal
-
-<img src="./assets/stack-v7.gif" width="100%" alt="JavaScript, TypeScript, React, HTML, CSS, Bootstrap, Figma, Java, Spring Boot, MySQL, Kotlin, Git, GitHub, Android Studio, UI/UX" />
-
-## Pulse
-
-<a href="https://github.com/md-mahfujur-rahman-sujel?tab=repositories"><img src="./assets/telemetry.svg" width="100%" alt="Live GitHub activity: contributions, active days, best streak, weekly activity and languages" /></a>

@@ -243,46 +243,18 @@ def write_asset(name: str, svg: str) -> None:
     print(f"wrote assets/{name}")
 
 
-def _n(value: float) -> str:
-    text = f"{value:.1f}".rstrip("0").rstrip(".")
-    return "0" if text in ("-0", "") else text
-
-
-def corner_web(
-    cx: float,
-    cy: float,
-    radius: float,
-    spokes: int = 9,
-    rings: tuple[float, ...] = (0.42, 0.72, 1.0),
-    rotation: float = 0.0,
-    color: str = "#E4EDF9",
-    opacity: float = 0.08,
-    width: float = 1.1,
-    sag: float = 0.9,
-) -> str:
-    """A faint radial web anchored at (cx, cy); arcs sag between spokes."""
-
-    import math
-
-    steps = [rotation + 2 * math.pi * i / spokes for i in range(spokes)]
-    hub = f"M{_n(cx)} {_n(cy)}"
-    lines = [
-        f"{hub}L{_n(cx + radius * math.cos(a))} {_n(cy + radius * math.sin(a))}"
-        for a in steps
-    ]
-    arcs = []
-    for fraction in rings:
-        r = radius * fraction
-        start = (cx + r * math.cos(steps[0]), cy + r * math.sin(steps[0]))
-        arc = f"M{_n(start[0])} {_n(start[1])}"
-        for index in range(spokes):
-            nxt = steps[(index + 1) % spokes]
-            mid = (steps[index] + (nxt if index + 1 < spokes else steps[0] + 2 * math.pi)) / 2
-            control = (cx + r * sag * math.cos(mid), cy + r * sag * math.sin(mid))
-            end = (cx + r * math.cos(nxt), cy + r * math.sin(nxt))
-            arc += f"Q{_n(control[0])} {_n(control[1])} {_n(end[0])} {_n(end[1])}"
-        arcs.append(arc + "Z")
+def spider(x: float, y: float) -> str:
+    """The spider hanging at the end of the thread."""
+    legs = (
+        "M-4.5 -6C-11 -11-13.5 -17.5-9 -22.5M-5.2 -2.4C-12.5 -5-16.5 -9.5-19 -14"
+        "M-5 1.2C-13 3.4-17.5 8.5-19.5 13.5M-4.2 5.2C-11 10-12.5 16.5-8.5 21.5"
+        "M4.5 -6C11 -11 13.5 -17.5 9 -22.5M5.2 -2.4C12.5 -5 16.5 -9.5 19 -14"
+        "M5 1.2C13 3.4 17.5 8.5 19.5 13.5M4.2 5.2C11 10 12.5 16.5 8.5 21.5"
+    )
     return (
-        f'<g fill="none" stroke="{color}" stroke-opacity="{opacity}" stroke-width="{width}" '
-        f'stroke-linecap="round"><path d="{"".join(lines)}"/><path d="{"".join(arcs)}"/></g>'
+        f'<g transform="translate({x} {y}) scale(1.6)" fill="#C7D3E3">'
+        f'<path d="{legs}" fill="none" stroke="#C7D3E3" stroke-width="1.3" stroke-linecap="round"/>'
+        '<path d="M0 -14V-8" stroke="#C7D3E3" stroke-opacity=".6"/>'
+        '<ellipse cy="1" rx="5.4" ry="7.4"/><circle cy="-7.6" r="3.2"/>'
+        '<path d="M-2 -1L0 1.5L2 -1L0 5Z" fill="#D9232E"/></g>'
     )
