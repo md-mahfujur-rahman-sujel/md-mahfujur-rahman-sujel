@@ -7,6 +7,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -284,6 +285,24 @@ def fetch_events(login: str = USER) -> list[dict]:
 def stamp(moment: dt.datetime | None = None) -> str:
     moment = moment or now_utc()
     return moment.strftime("%d %b %Y · %H:%M UTC").upper()
+
+
+STAMP_RE = re.compile(r"\d{2} [A-Z]{3} \d{4} · \d{2}:\d{2} UTC")
+
+
+def write_asset(name: str, svg: str) -> None:
+    """Write assets/<name> unless only its render timestamp would change.
+
+    Otherwise every scheduled run would produce a commit with no new data.
+    """
+    target = REPO_ROOT / "assets" / name
+    if target.exists():
+        current = target.read_text(encoding="utf-8")
+        if STAMP_RE.sub("", current) == STAMP_RE.sub("", svg):
+            print(f"unchanged assets/{name}")
+            return
+    target.write_text(svg, encoding="utf-8")
+    print(f"wrote assets/{name}")
 
 
 def short_date(day: dt.date | None) -> str:

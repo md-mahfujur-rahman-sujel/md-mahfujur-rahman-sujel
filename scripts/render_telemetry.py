@@ -9,7 +9,6 @@ from common import (
     LANG_COLORS,
     LANG_TEXT,
     PALETTE,
-    REPO_ROOT,
     USER,
     build_weeks,
     contribution_stats,
@@ -23,6 +22,7 @@ from common import (
     short_date,
     spider,
     stamp,
+    write_asset,
 )
 
 W, H = 1280, 600
@@ -251,9 +251,7 @@ def render() -> str:
 
 
 def main() -> None:
-    target = REPO_ROOT / "assets" / "telemetry.svg"
-    target.write_text(render(), encoding="utf-8")
-    print(f"wrote {target.relative_to(REPO_ROOT)}")
+    write_asset("telemetry.svg", render())
 
 
 if __name__ == "__main__":

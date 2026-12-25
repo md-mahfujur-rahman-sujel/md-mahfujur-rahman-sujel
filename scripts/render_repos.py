@@ -5,7 +5,6 @@ from __future__ import annotations
 
 from common import (
     LANG_COLORS,
-    REPO_ROOT,
     USER,
     clip,
     corner_web,
@@ -15,6 +14,7 @@ from common import (
     relative_day,
     spider,
     stamp,
+    write_asset,
 )
 
 W, H = 1280, 572
@@ -156,7 +156,7 @@ def render() -> str:
     out.append(f'<rect x="{M}" y="{footer_y:.1f}" width="{CONTENT_W}" height="1" fill="#1E2C48" fill-opacity=".7"/>')
     out.append(f'<circle cx="62" cy="{footer_y + 30:.1f}" r="3" fill="{status_color}"/>')
     out.append(f'<text class="m" x="76" y="{footer_y + 34:.1f}" font-size="11" fill="{status_color}">{status}</text>')
-    out.append(f'<text class="m" x="{M + 120}" y="{footer_y + 34:.1f}" font-size="11" fill="#8FA1B6">live metadata · refreshed every three hours</text>')
+    out.append(f'<text class="m" x="{M + 120}" y="{footer_y + 34:.1f}" font-size="11" fill="#8FA1B6">live metadata · refreshed automatically</text>')
     out.append(f'<text class="m" x="1224" y="{footer_y + 34:.1f}" text-anchor="end" font-size="11" fill="#6D7E94">github.com/{esc(USER)}?tab=repositories</text>')
 
     out.append(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="18" fill="none" stroke="#1E2C48" stroke-opacity=".4"/>')
@@ -166,9 +166,7 @@ def render() -> str:
 
 
 def main() -> None:
-    target = REPO_ROOT / "assets" / "repos.svg"
-    target.write_text(render(), encoding="utf-8")
-    print(f"wrote {target.relative_to(REPO_ROOT)}")
+    write_asset("repos.svg", render())
 
 
 if __name__ == "__main__":

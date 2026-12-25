@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from common import REPO_ROOT, USER, clip, corner_web, esc, fetch_events, now_utc, spider, stamp
+from common import USER, clip, corner_web, esc, fetch_events, now_utc, spider, stamp, write_asset
 
 W, H = 1280, 430
 M = 56.0
@@ -30,9 +30,9 @@ BADGES = {
 }
 
 FALLBACK = [
-    {"type": "PushEvent", "repo": "University-Intelligent-Timetable-Generator", "text": "pushed 1 commit", "at": "2026-11-16T13:56:00Z"},
-    {"type": "PushEvent", "repo": "Game-Idea", "text": "pushed 1 commit", "at": "2026-11-15T17:18:00Z"},
-    {"type": "PushEvent", "repo": "Game-Idea", "text": "pushed 1 commit", "at": "2026-11-15T17:00:00Z"},
+    {"type": "PushEvent", "repo": "University-Intelligent-Timetable-Generator", "text": "pushed commits", "at": "2026-11-16T13:56:00Z"},
+    {"type": "PushEvent", "repo": "Game-Idea", "text": "pushed commits", "at": "2026-11-15T17:18:00Z"},
+    {"type": "PushEvent", "repo": "Game-Idea", "text": "pushed commits", "at": "2026-11-15T17:00:00Z"},
 ]
 
 # Panel SVGs are rasterized by GitHub's mobile client as <img>; CSS keyframe
@@ -48,8 +48,12 @@ def describe(event: dict) -> str:
     kind = event.get("type", "")
     payload = event.get("payload") or {}
     if kind == "PushEvent":
-        count = payload.get("size") or len(payload.get("commits") or []) or 1
-        return f"pushed {count} commit{'s' if count != 1 else ''}"
+        # The events API may omit commit counts; name the branch rather than guess.
+        count = payload.get("size") or len(payload.get("commits") or [])
+        if count:
+            return f"pushed {count} commit{'s' if count != 1 else ''}"
+        branch = (payload.get("ref") or "").removeprefix("refs/heads/")
+        return f"pushed to {branch}" if branch else "pushed commits"
     if kind == "CreateEvent":
         ref_type = payload.get("ref_type") or "ref"
         ref = payload.get("ref")
@@ -148,7 +152,7 @@ def render() -> str:
     out.append('<text class="s" x="56" y="106" font-size="32" font-weight="800" letter-spacing="-.4" fill="#F5F8FC">Signals</text>')
     out.append(
         f'<text class="m" x="1224" y="52" text-anchor="end" font-size="10.5" fill="#8FA1B6">'
-        f'{len(rows):02d} EVENTS · AUTO-SYNC EVERY 3H</text>'
+        f'{len(rows):02d} EVENTS · AUTO-SYNCED</text>'
     )
     out.append(f'<text class="m" x="1224" y="106" text-anchor="end" font-size="10.5" fill="#6D7E94">{esc(stamp(now))}</text>')
     out.append(f'<rect x="{M}" y="124" width="{CONTENT_W}" height="1" fill="#1E2C48" fill-opacity=".8"/>')
@@ -193,9 +197,7 @@ def render() -> str:
 
 
 def main() -> None:
-    target = REPO_ROOT / "assets" / "activity.svg"
-    target.write_text(render(), encoding="utf-8")
-    print(f"wrote {target.relative_to(REPO_ROOT)}")
+    write_asset("activity.svg", render())
 
 
 if __name__ == "__main__":
